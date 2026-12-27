@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ninth Block</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="src/style.css">
+<script type="importmap">{ "imports": { "three": "./src/vendor/three/three.module.js" } }</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<div id="hud" class="off">
+  <div id="bars"><i></i><i></i></div>
+  <div id="hurt"></div>
+  <div id="cross"><i></i><i></i><i></i><i></i><b></b></div>
+  <div id="hit"><i></i><i></i><i></i><i></i></div>
+  <div id="way"><i></i><span></span></div>
+  <div id="goal"><small></small><p></p></div>
+  <div id="side"><div id="clock"></div><div id="toasts"></div></div>
+  <div id="top"><div id="timer"></div><div id="boss"><small></small><div class="bar"><i></i></div></div></div>
+  <div id="vitals"><canvas id="map"></canvas><div class="bar hp"><i></i></div><div class="bar st"><i></i></div></div>
+  <div id="gun"><small></small><p><b></b><span></span></p></div>
+  <div id="speed"><b></b><span>km/h</span></div>
+  <div id="prompt"></div>
+  <div id="note"></div>
+  <div id="subs"><b></b><span></span></div>
+  <div id="choice"></div>
+</div>
+<div id="card"><small></small><h2></h2><p></p></div>
+<div id="words"></div>
+<div id="screen"><div class="inner"><p>This game has to be opened through a local web server. In the game folder run <code>python -m http.server</code> and open the address it prints.</p></div></div>
+<pre id="stats" hidden></pre>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
