@@ -85,6 +85,9 @@ export const STREET = {
     can: { r: 0.42, fly: 0.9, sound: 'tin', need: 2.2 }, rust: { r: 0.42, fly: 0.9, sound: 'tin', need: 2.2 }, barrel: { r: 0.34, fly: 0.7, sound: 'crash', need: 3 }, bag: { r: 0.3, fly: 0.8, sound: 'soft', need: 0.8, kick: true },
     tyre: { r: 0.32, fly: 0.9, sound: 'soft', need: 1 }, jerry: { r: 0.2, fly: 1, sound: 'tin', need: 0.6, kick: true }, basket: { r: 0.24, fly: 1.1, sound: 'soft', need: 0.5, kick: true }, crate: { r: 0.42, fly: 0.9, sound: 'thud', need: 1.5 },
     bench: { r: 0.55, fly: 0.55, sound: 'thud', need: 5 }, seats: { r: 0.8, fly: 0.7, sound: 'tin', need: 3 },
+    // street2.pack
+    wetsign: { r: 0.2, fly: 1.1, sound: 'soft', need: 0.5, kick: true }, chair: { r: 0.32, fly: 1.0, sound: 'soft', need: 0.6, kick: true }, crate2: { r: 0.26, fly: 1.1, sound: 'soft', need: 0.5, kick: true },
+    drum: { r: 0.3, fly: 0.7, sound: 'crash', need: 3 }, propane: { r: 0.17, fly: 0.9, sound: 'tin', need: 2 }, lpg: { r: 0.2, fly: 0.85, sound: 'tin', need: 2.2 }, cement: { r: 0.3, fly: 0.4, sound: 'soft', need: 1.6 },
   },
   things: [
     // the garage
@@ -104,6 +107,11 @@ export const STREET = {
     ['bench', 6.0, 231.5, 0], ['bench', 8.4, 231.5, 0], ['can', 7.2, 231.6, 0], ['bench', 27.6, 231.2, 0], ['can', 29.0, 231.3, 0], ['bag', 29.75, 231.35, 40],
     // the airfield
     ['barrel', -12.3, 322.1, 0], ['barrel', -11.65, 322.2, 70], ['jerry', -12.0, 322.75, 30],
+    // street2.pack: the garage, the diner door and its back, the fuel station, the airfield
+    ['cement', 14.9, 5.5, 10], ['cement', 14.92, 5.5, 4, 0.178],
+    ['wetsign', -9.7, -26.6, 30], ['chair', -18.5, -30.6, 170], ['crate2', -17.5, -31.0, 5], ['crate2', -17.52, -31.0, -8, 0.254],
+    ['lpg', -12.0, 157.3, 0], ['lpg', -12.45, 157.15, 40], ['propane', -12.9, 156.6, 0], ['drum', -12.7, 164.0, 15], ['longcrate', -15.9, 164.0, 90],
+    ['generator', -10.9, 324.3, 90], ['drum', -11.0, 322.25, 30], ['longcrate', -12.1, 323.7, 0], ['cement', -10.6, 323.4, 70],
   ],
 };
 

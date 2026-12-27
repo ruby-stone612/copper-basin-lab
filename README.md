@@ -47,6 +47,20 @@ Textures are colour palettes of 64 px; shop signs share one 1024 px image. Colli
 
 Budget: models 10.9 of 15 MB, worst view 116,665 of 120,000 triangles, about 72 of 120 draw calls.
 
+More street props come from [Poly Haven](https://polyhaven.com) (CC0, free for any use, no credit needed) in `assets/street2.pack`, built by `tools/street2.mjs` with Node instead of Blender (`cd tools && npm i && node street2.mjs`). They are placed under `STREET.things` in `src/config.js`. Each new prop is listed with its Poly Haven model, triangle count and authors.
+
+| Prop | Poly Haven model | Triangles | By |
+|---|---|---|---|
+| wetsign | WetFloorSign_01 | 456 | Fran Calvente |
+| chair | plastic_monobloc_chair_01 | 594 | Kuutti Siitonen |
+| crate2 | plastic_crate_02 | 1,070 | Fabi_G |
+| drum | Barrel_02 | 526 | Jorge Camacho |
+| longcrate | wooden_crate_02 | 557 | James Ray Cock, Jurita Burger |
+| propane | propane_tank | 701 | Slinc |
+| lpg | small_lpg_tank | 414 | Ulan Cabanilla |
+| cement | cement_bag | 220 | PierreB3D |
+| generator | portable_generator | 3,811 | James Ray Cock |
+
 ## MILESTONES
 
 Walking and camera, cars, gunfights, five chapters, sound and voices. They were built in one go, not delivered one by one.
