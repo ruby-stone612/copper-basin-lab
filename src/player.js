@@ -40,7 +40,7 @@ export class Player {
   hurt(dmg, dir, by, part) {
     if (this.dead || this.shield > 0 || this.god || this.G.state !== 'play') return;
     const { G } = this;
-    this.hp -= dmg * (this.car ? 0.7 : 1); if (P.cannotDie) this.hp = Math.max(this.hp, P.minHp); this.lastHurt = G.time; this.hurtFlash = Math.min(1, this.hurtFlash + 0.25 + dmg / 45);
+    this.hp -= dmg * (this.car ? 0.7 : 1); if (P.infiniteHealth) this.hp = P.hp; else if (P.cannotDie) this.hp = Math.max(this.hp, P.minHp); this.lastHurt = G.time; this.hurtFlash = Math.min(1, this.hurtFlash + 0.25 + dmg / 45);
     if (dir) G.hud.damageFrom(Math.atan2(-dir.x, -dir.z));
     G.camera.shake(Math.min(0.5, dmg / 45)); G.audio.play('hurt', null, { gain: 0.5 });
     if (!this.car) { this.actor.flinch = 1; if (dmg > 12) this.actor.act('hit', { upper: true, gain: 0.6 }); }

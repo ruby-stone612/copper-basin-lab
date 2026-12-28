@@ -184,6 +184,7 @@ export const BODY = {
 };
 export const PLAYER = {
   hp: 100, armor: 0,
+  infiniteHealth: true,                          // hits still flash and shake, but health never goes down. Set to false for the normal game below.
   cannotDie: true, minHp: 20,                    // Lucia can be hurt but never killed: health stops at minHp. Set cannotDie to false to play with the risk.
   walk: 1.55, run: 3.9, sprint: 6.5, aimMove: 1.9, accel: 26, airAccel: 6, friction: 13,
   jumpSpeed: 5.0, gravity: 15.5, coyote: 0.10, jumpBuffer: 0.12, hardLanding: 9.5, fallDamage: 11,

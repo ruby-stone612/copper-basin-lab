@@ -9,7 +9,7 @@ A small third-person crime story for the browser. Cal Reyne comes home after six
 
 Open http://localhost:8000 and click Start. No internet and no build step needed.
 
-**You cannot die.** Health stops at 20. For normal danger set \`cannotDie: false\` under PLAYER in \`src/config.js\`. A mission can still fail: time runs out, Mags dies, or the car in chapter 1 is wrecked.
+**Infinite health.** Hits still flash and shake the camera, but health never goes down. For the old rule (health stops at 20) set \`infiniteHealth: false\` under PLAYER in \`src/config.js\`; for normal danger also set \`cannotDie: false\`. A mission can still fail: time runs out, Mags dies, or the car in chapter 1 is wrecked.
 
 ## Controls
 
