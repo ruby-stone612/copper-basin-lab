@@ -5,19 +5,21 @@
 import fs from 'fs';
 import path from 'path';
 import { NodeIO } from '@gltf-transform/core';
-import { weld, simplify } from '@gltf-transform/functions';
+import { weld, simplify, prune } from '@gltf-transform/functions';
 import { MeshoptSimplifier } from 'meshoptimizer';
 import sharp from 'sharp';
 import { Pack, quant } from './pack.mjs';
 
 const HERE = path.dirname(new URL(import.meta.url).pathname), OUT = path.join(HERE, '..', 'assets'), W = 2048, H = 1024;
-// name: model, triangles wanted, what it is made of, small (a quarter of a tile), most error allowed (the lid of the long crate goes first). The simplifier stops before shapes start to lose parts,
+// name: model, triangles wanted, what it is made of, small (a quarter of a tile), most error allowed (the lid of the long crate goes first),
+// end of the part names to keep when a file holds two versions. The simplifier stops before shapes start to lose parts,
 // so some end up above what was wanted.
 const OPEN = ['wetsign'];                       // made of open panels, seen from both sides
 const MODELS = {
   wetsign: ['WetFloorSign_01', 228, 'soft', 1], chair: ['plastic_monobloc_chair_01', 420, 'soft', 0], crate2: ['plastic_crate_02', 420, 'wood', 1],
   drum: ['Barrel_02', 420, 'metal', 0], longcrate: ['wooden_crate_02', 420, 'wood', 0, 0.01], propane: ['propane_tank', 380, 'metal', 1],
   lpg: ['small_lpg_tank', 420, 'metal', 1], cement: ['cement_bag', 220, 'soft', 1], generator: ['portable_generator', 760, 'metal', 0],      // made of many small parts: stays near 4,000
+  milcrate: ['wooden_military_crate', 700, 'wood', 0], case: ['old_military_crate', 600, 'wood', 0, 0.04, '_a'], tote: ['plastic_container', 420, 'soft', 1], barrel3: ['barrel_03', 520, 'metal', 1],
 };
 
 async function download(root) {
@@ -53,9 +55,10 @@ async function tile(mat, small) {
 }
 
 await MeshoptSimplifier.ready;
-for (const [name, [model, faces, stuff, small, most = 0.04]] of Object.entries(MODELS)) {
+for (const [name, [model, faces, stuff, small, most = 0.04, keep = '']] of Object.entries(MODELS)) {
   const doc = await io.read(path.join(root, model, model + '.gltf')), scene = doc.getRoot().getDefaultScene() || doc.getRoot().listScenes()[0];
   const count = () => doc.getRoot().listMeshes().reduce((a, m) => a + m.listPrimitives().reduce((b, p) => b + (p.getIndices() ? p.getIndices().getCount() : p.getAttribute('POSITION').getCount()) / 3, 0), 0);
+  if (keep) { for (const n of doc.getRoot().listNodes()) if (!n.getName().endsWith(keep)) n.setMesh(null); await doc.transform(prune()); }      // both versions can share meshes
   const before = count(); await doc.transform(weld());
   // allow a little more error each time until it is near the target
   for (let error = 0.01; faces < before && count() > faces * 1.15 && error <= most; error *= 2) await doc.transform(simplify({ simplifier: MeshoptSimplifier, ratio: faces / before, error }));

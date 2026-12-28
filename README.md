@@ -60,6 +60,10 @@ More street props come from [Poly Haven](https://polyhaven.com) (CC0, free for a
 | lpg | small_lpg_tank | 414 | Ulan Cabanilla |
 | cement | cement_bag | 220 | PierreB3D |
 | generator | portable_generator | 3,811 | James Ray Cock |
+| milcrate | wooden_military_crate | 1,580 | Prabhjinder Singh |
+| case | old_military_crate | 976 | Jack Mavar |
+| tote | plastic_container | 490 | PierreB3D |
+| barrel3 | barrel_03 | 321 | Serhii Khromov |
 
 ## MILESTONES
 
@@ -85,7 +89,7 @@ Walking and camera, cars, gunfights, five chapters, sound and voices. They were 
 ## KNOWN ISSUES
 
 - Checked by scripts in Chromium. Clicking Start, mouse capture, losing focus, resizing and the edge of the map were not tested by hand.
-- Retry, time limits and resizing were not tested again after the last changes. Wrecking your own car in the final chase was never tested.
+- All 17 chapter parts were restarted by script, each run for 20 seconds afterwards, with no errors. Time limits and resizing were not tested again after the last changes. Wrecking your own car in the final chase was never tested.
 - 60 frames per second was not measured on a real graphics card.
 - No wanted level, no ragdolls, no saved games, nobody visible inside moving traffic.
 - Some tuning numbers are in main.js and vehicles.js instead of config.js.
