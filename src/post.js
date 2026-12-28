@@ -149,7 +149,7 @@ export class Post {
       this.pass(this.ups, back[i]); last = back[i];
     }
     f.tMap.value = hdr.texture; f.tBloom.value = last.texture; f.tReflect.value = this.mirror.texture; f.tDepth.value = hdr.depthTexture; f.uWetOn.value = wet ? 1 : 0;
-    f.uExposure.value = look.exposure; f.uClock.value = look.clock % 7.13; f.uHurt.value = look.hurt; f.uGrey.value = look.grey; f.uFade.value = look.fade; f.uAspect.value = this.w / this.h;
+    f.uExposure.value = look.exposure; f.uClock.value = look.clock % 7.13; f.uHurt.value = look.hurt; f.uGrey.value = look.grey; f.uFade.value = look.fade; f.uGrain.value = look.grain === undefined ? POST.grain : look.grain; f.uAspect.value = this.w / this.h;
     const n = look.night, D = POST.dayTint, N = POST.nightTint;
     f.uTint.value.set(D[0] + (N[0] - D[0]) * n, D[1] + (N[1] - D[1]) * n, D[2] + (N[2] - D[2]) * n);
     this.pass(this.final, null);

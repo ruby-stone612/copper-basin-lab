@@ -4,11 +4,11 @@ import { BLOCK, CAMERA, GUNS, HUD as H, LOOK, PLAYER, SPEAKERS } from './config.
 import { onOuterCorner } from './physics.js';
 
 const way = new THREE.Vector3(), $ = (s, root = document) => root.querySelector(s), el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
-const CONTROLS = [['W A S D', 'Walk, drive'], ['Mouse', 'Look'], ['Shift', 'Sprint'], ['C', 'Walk slowly'], ['Space', 'Jump, handbrake'], ['F', 'Get in or out of a car'], ['E', 'Talk, take, use'], ['1 2 3', 'Pistol, SMG, shotgun'], ['H', 'Put the gun away'], ['Right mouse', 'Aim'], ['Left mouse', 'Fire'], ['R', 'Reload'], ['G', 'Horn, searchlight'], ['Q', 'Radio'], ['Space, C', 'Helicopter up, down'], ['M', 'Map zoom'], ['F3', 'Frame statistics'], ['P or Esc', 'Pause']];
+const CONTROLS = [['W A S D', 'Walk, drive'], ['Mouse', 'Look'], ['Shift', 'Sprint'], ['C', 'Walk slowly'], ['Space', 'Jump, handbrake'], ['F', 'Get in or out of a car'], ['E', 'Talk, take, use'], ['1 2 3', 'Pistol, SMG, shotgun'], ['H', 'Put the gun away'], ['Right mouse', 'Aim'], ['Left mouse', 'Fire'], ['R', 'Reload'], ['G', 'Horn, searchlight'], ['Q', 'Radio'], ['Space, C', 'Helicopter up, down'], ['M', 'Map zoom'], ['V', 'Movie mode'], ['F3', 'Frame statistics'], ['P or Esc', 'Pause']];
 
 export class Hud {
   constructor(G) {
-    this.G = G; this.root = $('#hud'); this.last = {}; this.toasts = []; this.hurts = []; this.hitT = 0; this.zoom = 0; this.statsOn = false; this.say = null; this.cardT = 0; this.wordT = 0; this.mapT = 0;
+    this.G = G; this.root = $('#hud'); this.last = {}; this.toasts = []; this.hurts = []; this.hitT = 0; this.zoom = 0; this.statsOn = false; this.movie = false; this.say = null; this.cardT = 0; this.wordT = 0; this.mapT = 0;
     this.e = {}; for (const k of ['bars', 'hurt', 'cross', 'hit', 'way', 'goal', 'clock', 'toasts', 'timer', 'boss', 'map', 'gun', 'speed', 'prompt', 'note', 'subs', 'choice', 'card', 'words', 'screen', 'stats']) this.e[k] = $('#' + k);
     this.hp = $('.hp i'); this.st = $('.st i'); this.vit = $('#vitals');
   }
@@ -46,13 +46,15 @@ export class Hud {
   words(text) { this.set('words', text, () => { this.e.words.className = text ? 'on' : ''; if (text) this.e.words.textContent = text; }); }
   zoomMap() { this.zoom = (this.zoom + 1) % H.mapRadii.length; }
   toggleStats() { this.statsOn = !this.statsOn; this.e.stats.hidden = !this.statsOn; }
+  // Movie mode: black bars, nothing on screen but subtitles and chapter cards, more grain (see main.js draw).
+  toggleMovie() { this.movie = !this.movie; this.root.classList.toggle('movie', this.movie); }
   hint(text) { const h = $('.hint', this.e.screen); if (h) h.textContent = text; }
 
   // ---------------------------------------------------------------- full screens
   progress(k, text) { const b = $('.load i', this.e.screen); if (b) { b.style.width = Math.round(k * 100) + '%'; $('.hint', this.e.screen).textContent = text; } }
 
   screen(name, data) {
-    const s = this.e.screen, G = this.G; s.className = name || 'off'; s.replaceChildren(); this.root.className = !name || name === 'pause' ? '' : 'off'; if (!name) return;
+    const s = this.e.screen, G = this.G; s.className = name || 'off'; s.replaceChildren(); this.root.className = !name || name === 'pause' ? '' : 'off'; this.root.classList.toggle('movie', this.movie); delete this.last.quiet; if (!name) return;      // keep movie mode, and quiet again on the next update
     const box = el('div', 'inner'), button = (text, fn, cls) => { const b = el('button', cls, text); b.addEventListener('click', (e) => { e.stopPropagation(); fn(); }); return b; }, table = () => { const t = el('dl'); for (const [k, v] of CONTROLS) { t.append(el('dt', '', k), el('dd', '', v)); } return t; };
     const chapters = () => { const d = el('div', 'chapters'); d.append(el('small', '', 'Chapters')); G.missions.list().forEach((m, i) => d.append(button((i + 1) + '. ' + m, () => G.ask({ chapter: i }), 'plain'))); return d; };
     if (name === 'loading') { const l = el('div', 'load'); l.append(el('i')); box.append(el('h1', '', 'Ninth Block'), l, el('p', 'hint', 'Loading')); }
@@ -71,8 +73,8 @@ export class Hud {
   // ---------------------------------------------------------------- every frame
   update(dt) {
     const { G } = this, P = G.player, C = G.camera; if (!P || !C) return; const shot = !!C.shot, play = G.state === 'play' || G.state === 'failed';
-    this.set('bars', Math.round(C.bars * 200), (v) => { const h = (v / 200 * CAMERA.letterbox * 100).toFixed(2) + 'vh'; for (const b of this.e.bars.children) b.style.height = h; });
-    this.set('quiet', shot || !play, (v) => { this.root.classList.toggle('quiet', v); });
+    this.set('bars', Math.round((this.movie ? 1 : C.bars) * 200), (v) => { const h = (v / 200 * CAMERA.letterbox * 100).toFixed(2) + 'vh'; for (const b of this.e.bars.children) b.style.height = h; });
+    this.set('quiet', this.movie || shot || !play, (v) => { this.root.classList.toggle('quiet', v); });
     this.set('hp', Math.ceil(P.hp / PLAYER.hp * 100), (v) => { this.hp.style.width = v + '%'; this.vit.classList.toggle('low', v < 30); });
     this.set('st', Math.round(P.stamina / PLAYER.stamina * 100), (v) => { this.st.style.width = v + '%'; }); this.set('tired', P.tired, (v) => this.vit.classList.toggle('tired', v));
 

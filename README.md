@@ -13,7 +13,7 @@ Open http://localhost:8000 and click Start. No internet and no build step needed
 
 ## Controls
 
-WASD move or drive, mouse look, Shift sprint, C walk slowly, Space jump or handbrake, F get in or out, E use, 1 2 3 guns, H put gun away, right mouse aim, left mouse fire, R reload, G horn, Q radio, M map, F3 statistics, P or Esc pause.
+WASD move or drive, mouse look, Shift sprint, C walk slowly, Space jump or handbrake, F get in or out, E use, 1 2 3 guns, H put gun away, right mouse aim, left mouse fire, R reload, G horn, Q radio, M map, V movie mode (black bars, no on-screen display except subtitles, film grain), F3 statistics, P or Esc pause.
 
 ## PLAN
 
@@ -82,7 +82,7 @@ Walking and camera, cars, gunfights, five chapters, sound and voices. They were 
 9. 1, 2, 3 > guns you own. Right mouse > aim. Left mouse > fire. R > reload. H > gun away.
 10. Stand in gunfire in chapter 3 > health stops at 20, Cal does not die.
 11. Wreck the car in chapter 1 > mission fails and can be tried again.
-12. F3 > frame rate, triangles, draw calls.
+12. F3 > frame rate, triangles, draw calls. V > black bars, the display hides apart from subtitles, stronger grain; V again > back to normal.
 13. Final choice, chapter 5 > two different endings.
 14. Resize the window > the picture still fills it.
 

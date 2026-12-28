@@ -8,6 +8,7 @@ html,body{height:100%;background:#0b0d10;overflow:hidden;color:var(--ink);font-f
 #hud.quiet #way,#hud.quiet #cross,#hud.quiet #vitals,#hud.quiet #gun,#hud.quiet #goal,#hud.quiet #speed,#hud.quiet #prompt,#hud.quiet #hurt,#hud.quiet #top,#hud.quiet #hit{opacity:0!important}
 kbd{display:inline-block;font:700 1.05rem var(--cond);min-width:1.8rem;padding:.12rem .45rem;margin-right:.55rem;text-align:center;border:1.5px solid rgba(255,255,255,.8);border-radius:.28rem;background:rgba(10,12,15,.55)}
 
+#hud.movie #side{opacity:0!important}
 #bars i{position:fixed;left:0;right:0;height:0;background:#000}#bars i:first-child{top:0}#bars i:last-child{bottom:0}
 #hurt{left:50%;top:50%}
 #hurt i{position:absolute;left:-9rem;top:-15rem;width:18rem;height:30rem;transform-origin:50% 50%;background:radial-gradient(ellipse 34% 6% at 50% 5%,rgba(255,60,40,.95),rgba(255,40,30,0) 100%)}

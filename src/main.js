@@ -130,6 +130,7 @@ class Game {
   tick(dt, draw) {
     const I = this.input;
     if (I.hit('stats')) this.hud.toggleStats();
+    if (I.hit('movie')) this.hud.toggleMovie();
     if (this.state === 'pause') this.pausedKeys();
     else if (I.hit('pause') && this.state !== 'title') { I.unlock(); this.pause(''); }
     if (this.state === 'failed' && (I.hit('retry') || I.mouseEdge[0])) { this.wish = null; this.hud.screen(null); this.state = 'play'; this.missions.retry(); I.clear(); }
@@ -140,7 +141,7 @@ class Game {
     I.endFrame();
   }
 
-  pausedKeys() { if (this.input.hit('pause') || this.input.hit('retry')) this.ask(null); if (this.input.hit('stats')) this.hud.toggleStats(); }
+  pausedKeys() { if (this.input.hit('pause') || this.input.hit('retry')) this.ask(null); if (this.input.hit('stats')) this.hud.toggleStats(); if (this.input.hit('movie')) this.hud.toggleMovie(); }
 
   advance(dt) {
     const I = this.input, P = this.player, C = this.camera, n = Math.max(1, Math.min(LOOP.maxSubSteps, Math.ceil(dt / LOOP.subStep - 0.05))), h = dt / n;
@@ -170,7 +171,7 @@ class Game {
   draw() {
     if (this.dirty) this.resize();
     const P = this.player, low = P.dead ? 0 : Math.max(0, (POST.lowHealth - P.hp) / POST.lowHealth), r = this.renderer; r.info.reset();
-    this.post.render(this.scene, this.camera.cam, { exposure: this.sky.exposure * this.boost, clock: this.time, hurt: this.state === 'title' || this.camera.shot ? 0 : Math.max(P.hurtFlash, low * (0.55 + 0.25 * Math.sin(this.time * 5))), grey: this.grey, fade: this.fade, night: this.sky.night });
+    this.post.render(this.scene, this.camera.cam, { exposure: this.sky.exposure * this.boost, clock: this.time, hurt: this.state === 'title' || this.camera.shot ? 0 : Math.max(P.hurtFlash, low * (0.55 + 0.25 * Math.sin(this.time * 5))), grey: this.grey, fade: this.fade, night: this.sky.night, grain: this.hud.movie ? POST.movieGrain : POST.grain });
     const c = this.post.cost, s = this.world.shadowCost; this.cost = { calls: c.calls - s.calls, tris: c.tris - s.tris, shadowCalls: s.calls, shadowTris: s.tris, allCalls: r.info.render.calls };
   }
 

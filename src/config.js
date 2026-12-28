@@ -29,7 +29,7 @@ export const KEYS = {
   forward: ['KeyW', 'ArrowUp'], back: ['KeyS', 'ArrowDown'], left: ['KeyA', 'ArrowLeft'], right: ['KeyD', 'ArrowRight'],
   sprint: ['ShiftLeft', 'ShiftRight'], walk: ['KeyC', 'ControlLeft'], jump: ['Space'], use: ['KeyE'], car: ['KeyF'],
   reload: ['KeyR'], holster: ['KeyH', 'Digit0'], weapon1: ['Digit1'], weapon2: ['Digit2'], weapon3: ['Digit3'],
-  horn: ['KeyG'], radio: ['KeyQ'], next: ['Enter', 'Space', 'KeyE'], pause: ['Escape', 'KeyP'], retry: ['Enter'], stats: ['F3'], map: ['KeyM'],
+  horn: ['KeyG'], radio: ['KeyQ'], next: ['Enter', 'Space', 'KeyE'], pause: ['Escape', 'KeyP'], retry: ['Enter'], stats: ['F3'], map: ['KeyM'], movie: ['KeyV'],
 };
 export const LOOK = { base: 0.0022, sensitivity: 0.0022, aimFactor: 0.62, invertY: false, wheelDeadzone: 8 };
 
@@ -167,7 +167,7 @@ export const LAMPS = {
 export const EMISSIVE = { window: 1.35, office: 1.0, shopDay: 0.28, shopNight: 1.35, signsDay: 0.35, signsNight: 2.1, paletteDay: 0.6, paletteNight: 2.0 };
 export const POST = {
   bloomThreshold: 1.05, bloomKnee: 0.6, bloomStrength: 0.36, bloomLevels: 5,
-  vignette: 0.30, grain: 0.022, saturation: 1.06, contrast: 1.045, aberration: 0.0011,
+  vignette: 0.30, grain: 0.022, movieGrain: 0.075, saturation: 1.06, contrast: 1.045, aberration: 0.0011,      // movieGrain: movie mode (V) turns the grain up
   nightTint: [0.93, 0.98, 1.10], dayTint: [1.02, 1.0, 0.975], lowHealth: 38,
 };
 
